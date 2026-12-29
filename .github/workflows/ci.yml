@@ -75,6 +75,7 @@ jobs:
         run: npx wrangler deploy --env staging
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   # Manual production deploy. Runs only via workflow_dispatch on main, so a
   # merge never ships to production on its own. Records the commit SHA on the
@@ -110,6 +111,7 @@ jobs:
             --message "Deployed from main @ ${GITHUB_SHA:0:7} by @${GITHUB_ACTOR}"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   # Failures on main are otherwise invisible: PR checks stay green because
   # deploy-staging is push-only, so a broken deploy is only ever discovered by

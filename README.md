@@ -84,7 +84,7 @@ This project includes a GitHub Actions CI workflow (`.github/workflows/ci.yml`) 
 - Executes the test suite
 - Deploys to staging on push to main
 
-To enable automatic staging deployments, add a `CLOUDFLARE_API_TOKEN` secret to your GitHub repository.
+To enable deployments, create the GitHub environments `staging` and `production`, limit each to the `main` branch, and add the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to both.
 
 ### Troubleshooting
 
